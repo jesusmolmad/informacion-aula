@@ -137,3 +137,13 @@ Las tareas más recientes aparecen primero. Pasados tres días después de su fe
 - Las entradas sin fecha no caducan automáticamente; las que tienen estado Completado o Cancelado se ocultan.
 - Se usa el horario de `Europe/Madrid` y se vuelve a comprobar la visibilidad cada minuto incluso con la página abierta.
 - No se eliminan filas de Google Sheets; solo se filtran visualmente en la web.
+
+
+## Actualización V10 (20/12/2026)
+
+- Agenda resumida: título, fecha, acción importante y detalle desplegable, sin mostrar párrafos extensos de entrada.
+- Nuevo bloque **Desayuno de Navidad**, alimentado automáticamente por la pestaña homónima del Google Sheet.
+- La recaudación extraordinaria se presenta separada del bote común y no modifica sus movimientos.
+- El coste de los batidos es 6,85 €; la bolsa 0,16 €; falta el precio del bizcocho. Se reparte entre 16 niños.
+- Al introducir el importe del bizcocho en B4 y la cuota acordada por niño en B8 de «Desayuno Navidad», la web se actualizará al pulsar «Actualizar».
+- Para publicar: reemplazar en la rama que publica GitHub Pages los archivos de este ZIP, manteniendo los nombres.

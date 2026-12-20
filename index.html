@@ -24,6 +24,7 @@
       <nav class="quick-nav" aria-label="Accesos rápidos">
         <button type="button" data-scroll="tareas"><span>📚</span>Tareas</button>
         <button type="button" data-scroll="agenda"><span>📅</span>Agenda</button>
+        <button type="button" data-scroll="desayuno"><span>🥛</span>Desayuno</button>
         <button type="button" data-scroll="bote"><span>💶</span>Bote</button>
         <button type="button" data-scroll="compras"><span>🧾</span>Compras</button>
         <button type="button" data-scroll="justificantes"><span>📎</span>Justificantes</button>
@@ -48,12 +49,18 @@
           <h2>Agenda del aula</h2>
         </div>
       </div>
-      <p class="section-copy">Ordenada de la fecha más próxima a la más lejana. Lo importante aparece destacado en cada tarjeta.</p>
+      <p class="section-copy">Fechas y avisos en formato resumido. Pulsa «Ver detalles» cuando necesites más información.</p>
       <div id="agendaList" class="agenda-grid" aria-live="polite">
         <div class="empty-state">Cargando agenda…</div>
       </div>
     </section>
 
+
+    <section class="panel breakfast-panel" id="desayuno">
+      <div class="section-heading"><div><span class="eyebrow">Aportación independiente</span><h2>Desayuno de Navidad</h2></div></div>
+      <p class="section-copy">Recaudación extraordinaria para el desayuno de 1.º de Primaria. No se mezcla con el bote común de clase.</p>
+      <div id="breakfastSummary" class="breakfast-board" aria-live="polite"><div class="empty-state">Cargando presupuesto del desayuno…</div></div>
+    </section>
 
     <section class="panel money-panel" id="bote">
       <div class="section-heading">

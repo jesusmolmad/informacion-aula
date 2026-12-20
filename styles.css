@@ -111,3 +111,29 @@ footer{text-align:center;color:var(--muted);font-size:.74rem;line-height:1.5;pad
 .task-item--conditional .task-tag{color:var(--gold-deep)}
 .task-button{display:inline-flex;border:0;border-radius:99px;background:var(--blue);color:#fff;font-weight:900;margin-top:10px;padding:9px 12px;cursor:pointer}
 @media(max-width:420px){.task-item{grid-template-columns:32px 1fr;gap:10px;padding:12px}.task-icon{width:32px;height:32px}}
+
+/* V10: tarjetas de agenda escaneables, sin bloques de texto extensos. */
+.agenda-details{margin-top:10px;border-top:1px solid var(--line);padding-top:10px;font-size:.81rem}
+.agenda-details summary{cursor:pointer;list-style:none;font-weight:850;color:var(--blue);display:flex;align-items:center;gap:7px;min-height:28px}
+.agenda-details summary::-webkit-details-marker{display:none}
+.agenda-details summary::after{content:"⌄";font-size:1.05rem;margin-left:4px;transition:transform .15s ease}
+.agenda-details[open] summary::after{transform:rotate(180deg)}
+.agenda-details p{margin:8px 0 0;color:var(--muted);font-size:.84rem;line-height:1.6;overflow-wrap:anywhere;white-space:pre-line}
+.agenda-card .agenda-action{margin-top:10px}
+.agenda-card__content{min-width:0}
+.agenda-card__identity h3{line-height:1.25}
+/* V10: cuenta extraordinaria por separado del bote. */
+.breakfast-panel{border-top:5px solid var(--gold-deep)}
+.breakfast-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.breakfast-kpi{padding:16px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.breakfast-kpi span{display:block;color:var(--muted);font-weight:850;font-size:.76rem}
+.breakfast-kpi strong{display:block;color:var(--blue-deep);font-weight:950;font-size:1.5rem;margin:6px 0}
+.breakfast-kpi small{display:block;font-size:.72rem;color:var(--muted);line-height:1.4}
+.breakfast-kpi--highlight{background:var(--cream)}
+.breakfast-breakdown{margin-top:12px;border:1px solid var(--line);border-radius:16px;background:#fff;padding:6px 15px}
+.breakfast-breakdown>div{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:11px 0;font-size:.83rem;border-bottom:1px solid var(--line)}
+.breakfast-breakdown>div:last-child{border-bottom:0}
+.breakfast-breakdown b{white-space:nowrap;color:var(--blue-deep)}
+.breakfast-breakdown__final{font-weight:850}
+.breakfast-caveat{margin:12px 0 0;color:var(--muted);font-size:.79rem;line-height:1.5}
+@media(max-width:620px){.breakfast-kpis{grid-template-columns:1fr 1fr}.breakfast-kpi--highlight{grid-column:span 2}}

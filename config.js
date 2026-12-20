@@ -5,20 +5,21 @@ window.CLASSROOM_CONFIG = {
     movimientos: "Movimientos",
     agenda: "Agenda",
     tareas: "Tareas para casa",
-    compras: "Compras previstas"
+    compras: "Compras previstas",
+    desayuno: "Desayuno Navidad"
   },
   fallback: {
     summary: {
       aportacionFamilia: 5,
       familiasTotal: 16,
-      familiasPagadas: 15,
-      familiasPendientes: 1,
+      familiasPagadas: 16,
+      familiasPendientes: 0,
       aportacionPrevista: 80,
-      totalIngresado: 75,
-      totalGastado: 0,
-      saldoActual: 75,
-      totalCompromisos: 30.40,
-      saldoComprometido: 44.60
+      totalIngresado: 80,
+      totalGastado: 43.84,
+      saldoActual: 36.16,
+      totalCompromisos: 0,
+      saldoComprometido: 36.16
     },
     tareas: [
       {fecha:"19/10/2026",tarea:"Caligrafía",detalle:"Hacer la hoja de caligrafía que lleva la fecha.",destinatarios:"Toda la clase",estado:"Pendiente",enlace:""},
@@ -34,10 +35,12 @@ window.CLASSROOM_CONFIG = {
       {fecha:"Sin fecha",tipo:"Pago",titulo:"Bote común de clase",detalle:"Queda 1 familia pendiente de aportar al bote común.",importe:"5 €",estado:"Pendiente",enlace:"",accion:"Aportar 5 € al bote"}
     ],
     compras: [
-      {fecha:"16/10/2026",concepto:"Bandejas apilables",unidades:16,precioUnidad:1.90,costeTotal:30.40,estado:"Encargada",observaciones:"Solicitadas por la tutora para el material individual del alumnado."}
+      {fecha:"19/10/2026",concepto:"Bandejas apilables",unidades:16,precioUnidad:2.74,costeTotal:43.84,estado:"Pagada",observaciones:"Compra realizada: 16 bandejas, factura T/3605 de Carlín Ofimarket."}
     ],
     movimientos: [
-      {fecha:"15/10/2026",concepto:"Aportaciones de 15 familias",tipo:"Ingreso",importe:75,observaciones:"15 de 16 familias han aportado 5 €. Queda 1 familia pendiente.",referencia:""}
+      {fecha:"15/10/2026",concepto:"Aportaciones de 15 familias",tipo:"Ingreso",importe:75,observaciones:"15 familias aportaron 5 €.",referencia:""},
+      {fecha:"19/10/2026",concepto:"Aportación última familia",tipo:"Ingreso",importe:5,observaciones:"16 de 16 familias han aportado.",referencia:""},
+      {fecha:"19/10/2026",concepto:"Compra de 16 bandejas apilables",tipo:"Gasto",importe:43.84,observaciones:"Factura T/3605, Carlín Ofimarket.",referencia:"https://drive.google.com/file/d/1RT_aERCvJ2mHIxG9wEUpn75lhlet5Dxh/view?usp=drivesdk"}
     ]
   }
 };
