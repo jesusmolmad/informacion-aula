@@ -6,7 +6,8 @@ window.CLASSROOM_CONFIG = {
     agenda: "Agenda",
     tareas: "Tareas para casa",
     compras: "Compras previstas",
-    desayuno: "Desayuno Navidad"
+    desayuno: "Desayuno Navidad",
+    pagosDesayuno: "Pagos desayuno"
   },
   fallback: {
     summary: {

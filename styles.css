@@ -137,3 +137,21 @@ footer{text-align:center;color:var(--muted);font-size:.74rem;line-height:1.5;pad
 .breakfast-breakdown__final{font-weight:850}
 .breakfast-caveat{margin:12px 0 0;color:var(--muted);font-size:.79rem;line-height:1.5}
 @media(max-width:620px){.breakfast-kpis{grid-template-columns:1fr 1fr}.breakfast-kpi--highlight{grid-column:span 2}}
+
+/* V13 · Seguimiento de pagos sin datos personales. */
+.breakfast-receipts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.breakfast-receipts h3{width:100%;margin:0 0 3px;font-size:.95rem;color:var(--blue-deep)}
+.breakfast-receipts .receipt-button{font-size:.82rem}
+.breakfast-payments{margin-top:16px;padding:17px;border-radius:16px;border:1px solid var(--line);background:#fff}
+.breakfast-payments__heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.breakfast-payments__heading h3{margin:0;color:var(--blue-deep);font-size:1.04rem}
+.breakfast-payments__heading span{font-size:.83rem;color:var(--muted);font-weight:750}
+.breakfast-payments__info{font-size:.75rem;color:var(--muted);margin:7px 0 13px}
+.breakfast-payments__columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.breakfast-payments__columns section{padding:10px;border:1px solid var(--line);border-radius:12px;min-width:0}
+.breakfast-payments__columns h4{margin:0 0 7px;color:var(--blue-deep);font-size:.85rem}
+.breakfast-payment-list{margin:0;padding:0;list-style:none;max-height:300px;overflow:auto}
+.breakfast-payment-list li{display:flex;justify-content:space-between;gap:8px;padding:7px 3px;border-top:1px solid var(--line);font-size:.78rem}
+.breakfast-payment-list li strong{font-size:.73rem;color:var(--muted)}
+.breakfast-payment-empty{font-size:.8rem;color:var(--muted)}
+@media(max-width:600px){.breakfast-payments__columns{grid-template-columns:1fr}}

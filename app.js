@@ -154,37 +154,68 @@
     const data={};
     rows(payload).forEach(r=>{
       const label=String(r.c?.[0]?.f??r.c?.[0]?.v??"").trim();
-      if(label)data[label]=r.c?.[1]?.v??r.c?.[1]?.f??null;
+      if(label)data[label]={amount:r.c?.[1]?.v??r.c?.[1]?.f??null,link:r.c?.[2]?.v??r.c?.[2]?.f??""};
     });
+    const number=label=>Number(data[label]?.amount||0);
+    const cake=data["Bizcocho"]?.amount;
+    const pay=data["Aportación por niño"]?.amount;
     return {
-      drink:Number(data["Batidos de cacao COVI · 5 × 1 L"]||0),
-      bag:Number(data["Bolsa reutilizable"]||0),
-      cake:data["Bizcocho"]==null?null:Number(data["Bizcocho"]),
-      count:Number(data["Número de niños"]||16),
-      paid:Number(data["Total efectivamente recaudado"]||0),
-      fee:data["Cuota extraordinaria acordada por niño"]==null?null:Number(data["Cuota extraordinaria acordada por niño"])
+      drink:number("Batidos de cacao COVI · 5 × 1 L"),
+      bag:number("Bolsa reutilizable"),
+      cake:cake==null||cake===""?null:Number(cake),
+      count:number("Número de niños")||16,
+      paid:number("Total efectivamente recaudado"),
+      fee:pay==null||pay===""?null:Number(pay),
+      receipts:[
+        {label:"Ticket de batidos y bolsa",url:"ticket-batidos.png"},
+        {label:"Justificante del bizcocho",url:"ticket-bizcocho.png"}
+      ].filter(r=>Boolean(r.url))
     };
   }
   function renderBreakfast(b){
     const box=$("breakfastSummary");if(!box)return;
-    const provisional=b.drink+b.bag+(b.cake??0);
+    const total=b.drink+b.bag+(b.cake??0);
+    const perChild=b.count?total/b.count:0;
     const hasCake=b.cake!==null;
     const finalFee=b.fee!==null&&Number.isFinite(b.fee);
-    const perChild=b.count?provisional/b.count:0;
-    const amount=(n)=>money.format(n);
+    const format=n=>money.format(n);
     box.innerHTML=`
       <div class="breakfast-kpis">
-        <article class="breakfast-kpi"><span>${hasCake?"Coste total":"Gastos confirmados"}</span><strong>${amount(provisional)}</strong><small>${hasCake?"Batidos, bolsa y bizcocho":"Falta conocer el precio del bizcocho"}</small></article>
-        <article class="breakfast-kpi"><span>Niños</span><strong>${b.count}</strong><small>Reparto a partes iguales</small></article>
-        <article class="breakfast-kpi breakfast-kpi--highlight"><span>${finalFee?"Cuota extraordinaria":"Cuota extraordinaria"}</span><strong>${finalFee?amount(b.fee):"Pendiente"}</strong><small>${finalFee?"Por niño, importe acordado":"Por definir"}</small></article>
+        <article class="breakfast-kpi"><span>Gastos del desayuno</span><strong>${format(total)}</strong><small>Batidos, bolsa y bizcocho</small></article>
+        <article class="breakfast-kpi"><span>Niños</span><strong>${b.count}</strong><small>Reparto entre toda la clase</small></article>
+        <article class="breakfast-kpi breakfast-kpi--highlight"><span>Coste por niño</span><strong>${format(perChild)}</strong><small>Importe aproximado</small></article>
       </div>
       <div class="breakfast-breakdown">
-        <div><span>Batidos de cacao · 5 litros</span><b>${amount(b.drink)}</b></div>
-        <div><span>Bolsa reutilizable</span><b>${amount(b.bag)}</b></div>
-        <div><span>Bizcocho</span><b>${hasCake?amount(b.cake):"Pendiente"}</b></div>
-        <div class="breakfast-breakdown__final"><span>${hasCake?"Coste por niño":"Coste conocido por niño (provisional)"}</span><b>${amount(perChild)}</b></div>
+        <div><span>Batidos de cacao · 5 litros</span><b>${format(b.drink)}</b></div>
+        <div><span>Bolsa reutilizable</span><b>${format(b.bag)}</b></div>
+        <div><span>Bizcocho</span><b>${hasCake?format(b.cake):"Por confirmar"}</b></div>
+        <div class="breakfast-breakdown__final"><span>Total</span><b>${format(total)}</b></div>
+        ${finalFee?`<div><span>Aportación por niño</span><b>${format(b.fee)}</b></div>`:""}
       </div>
+      ${b.receipts?.length?`<div class="breakfast-receipts"><h3>Tickets y justificantes</h3>${b.receipts.map(r=>`<button type="button" class="receipt-button" data-open-url="${escapeAttr(r.url)}">${escapeHtml(r.label)} ↗</button>`).join("")}</div>`:""}
       <p class="breakfast-caveat">El desayuno es una cuenta separada del bote ordinario.</p>`;
+  }
+  function extractBreakfastPayments(payload){
+    return rows(payload).map(r=>({
+      n:Number(r.c?.[0]?.v??0),
+      status:String(r.c?.[2]?.f??r.c?.[2]?.v??"Sin confirmar").trim(),
+      amount:Number(r.c?.[3]?.v??0)
+    })).filter(r=>r.n>=1&&r.n<=16).sort((a,b)=>a.n-b.n);
+  }
+  function renderBreakfastPayments(items){
+    const box=$("breakfastPayments");if(!box)return;
+    if(!items?.length){box.innerHTML='<div class="empty-state">No se ha podido cargar el control de pagos.</div>';return}
+    const completed=items.filter(i=>i.status.toLowerCase()==="pagado");
+    const remaining=items.filter(i=>i.status.toLowerCase()!=="pagado");
+    const total=items.reduce((sum,i)=>sum+i.amount,0);
+    const label=(item)=>`Familia ${String(item.n).padStart(2,"0")}`;
+    const list=(items,paid)=>items.length?`<ul class="breakfast-payment-list">${items.map(i=>`<li><span>${label(i)}</span><strong>${paid?"Recibido":"Por confirmar"}</strong></li>`).join("")}</ul>`:'<p class="breakfast-payment-empty">Ninguno de momento.</p>';
+    box.innerHTML=`<div class="breakfast-payments__heading"><h3>Estado de los pagos</h3><span>${completed.length} de ${items.length} confirmados · ${money.format(total)} recibido</span></div>
+      <p class="breakfast-payments__info">Seguimiento por número, sin mostrar nombres de menores ni de familias.</p>
+      <div class="breakfast-payments__columns">
+        <section><h4>Recibidos (${completed.length})</h4>${list(completed,true)}</section>
+        <section><h4>Por confirmar (${remaining.length})</h4>${list(remaining,false)}</section>
+      </div>`;
   }
   function renderSummary(s){
     setText("saldoActual",money.format(Number(s.saldoActual||0)));
@@ -296,7 +327,7 @@
     renderPurchases(cfg.fallback.compras);
     renderMovements(cfg.fallback.movimientos);
     renderReceipts(cfg.fallback.movimientos);
-    renderBreakfast({drink:6.85,bag:0.16,cake:null,count:16,fee:null,paid:0});
+    renderBreakfast({drink:6.85,bag:0.16,cake:16.20,count:16,fee:null,paid:0,receipts:[]});
     setText("lastSync","Conectando con Google Sheets…");
     setSync("loading","Conectando con Google Sheets…");
     const taskBox=$("tasksList");if(taskBox)taskBox.innerHTML='<div class="empty-state">Cargando tareas…</div>';
@@ -317,13 +348,14 @@
     const agendaPromise=loadAgenda();
     const taskPromise=gviz(cfg.sheets.tareas);
 
-    const [summaryResult,movementsResult,purchasesResult,agendaResult,taskResult,breakfastResult]=await Promise.allSettled([
+    const [summaryResult,movementsResult,purchasesResult,agendaResult,taskResult,breakfastResult,paymentsResult]=await Promise.allSettled([
       gviz(cfg.sheets.resumen),
       gviz(cfg.sheets.movimientos),
       gviz(cfg.sheets.compras),
       agendaPromise,
       taskPromise,
-      gviz(cfg.sheets.desayuno)
+      gviz(cfg.sheets.desayuno),
+      gviz(cfg.sheets.pagosDesayuno)
     ]);
 
     if(summaryResult.status==="fulfilled"){
@@ -350,9 +382,11 @@
 
     if(breakfastResult.status==="fulfilled")renderBreakfast(extractBreakfast(breakfastResult.value));
     else console.warn("No se pudo cargar el desayuno",breakfastResult.reason);
+    if(paymentsResult.status==="fulfilled")renderBreakfastPayments(extractBreakfastPayments(paymentsResult.value));
+    else {console.warn("No se pudo cargar el control de pagos",paymentsResult.reason);renderBreakfastPayments([])};
     if(taskResult.status==="fulfilled")renderTasks(extractTasks(taskResult.value));
     else{console.warn("No se pudieron cargar las tareas",taskResult.reason);renderTasks(cfg.fallback.tareas)}
-    const anyFailed=[summaryResult,movementsResult,purchasesResult,agendaResult,taskResult,breakfastResult].some(r=>r.status==="rejected");
+    const anyFailed=[summaryResult,movementsResult,purchasesResult,agendaResult,taskResult,breakfastResult,paymentsResult].some(r=>r.status==="rejected");
     setText("lastSync",`${anyFailed?"Actualización parcial":"Datos sincronizados"}: ${stampText()}.`);
     setSync(anyFailed?"error":"ok",anyFailed?"Algunos datos usan copia de respaldo":"Datos actualizados desde Google Sheets");
   }
