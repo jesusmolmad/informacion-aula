@@ -159,7 +159,7 @@
     return {
       drink:Number(data["Batidos de cacao COVI · 5 × 1 L"]||0),
       bag:Number(data["Bolsa reutilizable"]||0),
-      cake:data["Bizcocho · 20 porciones"]==null?null:Number(data["Bizcocho · 20 porciones"]),
+      cake:data["Bizcocho"]==null?null:Number(data["Bizcocho"]),
       count:Number(data["Número de niños"]||16),
       paid:Number(data["Total efectivamente recaudado"]||0),
       fee:data["Cuota extraordinaria acordada por niño"]==null?null:Number(data["Cuota extraordinaria acordada por niño"])
@@ -176,15 +176,15 @@
       <div class="breakfast-kpis">
         <article class="breakfast-kpi"><span>${hasCake?"Coste total":"Gastos confirmados"}</span><strong>${amount(provisional)}</strong><small>${hasCake?"Batidos, bolsa y bizcocho":"Falta conocer el precio del bizcocho"}</small></article>
         <article class="breakfast-kpi"><span>Niños</span><strong>${b.count}</strong><small>Reparto a partes iguales</small></article>
-        <article class="breakfast-kpi breakfast-kpi--highlight"><span>${finalFee?"Cuota extraordinaria":"Cuota extraordinaria"}</span><strong>${finalFee?amount(b.fee):"Pendiente"}</strong><small>${finalFee?"Por niño, importe acordado":"Se comunicará cuando se confirme"}</small></article>
+        <article class="breakfast-kpi breakfast-kpi--highlight"><span>${finalFee?"Cuota extraordinaria":"Cuota extraordinaria"}</span><strong>${finalFee?amount(b.fee):"Pendiente"}</strong><small>${finalFee?"Por niño, importe acordado":"Por definir"}</small></article>
       </div>
       <div class="breakfast-breakdown">
         <div><span>Batidos de cacao · 5 litros</span><b>${amount(b.drink)}</b></div>
         <div><span>Bolsa reutilizable</span><b>${amount(b.bag)}</b></div>
-        <div><span>Bizcocho · 20 porciones</span><b>${hasCake?amount(b.cake):"Pendiente de precio"}</b></div>
+        <div><span>Bizcocho</span><b>${hasCake?amount(b.cake):"Pendiente"}</b></div>
         <div class="breakfast-breakdown__final"><span>${hasCake?"Coste por niño":"Coste conocido por niño (provisional)"}</span><b>${amount(perChild)}</b></div>
       </div>
-      <p class="breakfast-caveat">${finalFee?`Recaudado: ${amount(b.paid)} de ${amount(b.fee*b.count)} previstos.`:"Todavía no se ha comunicado una cuota ni se han registrado cobros extraordinarios."} El desayuno es una cuenta separada del bote ordinario.</p>`;
+      <p class="breakfast-caveat">El desayuno es una cuenta separada del bote ordinario.</p>`;
   }
   function renderSummary(s){
     setText("saldoActual",money.format(Number(s.saldoActual||0)));

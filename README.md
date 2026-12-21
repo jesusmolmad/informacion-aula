@@ -147,3 +147,9 @@ Las tareas más recientes aparecen primero. Pasados tres días después de su fe
 - El coste de los batidos es 6,85 €; la bolsa 0,16 €; falta el precio del bizcocho. Se reparte entre 16 niños.
 - Al introducir el importe del bizcocho en B4 y la cuota acordada por niño en B8 de «Desayuno Navidad», la web se actualizará al pulsar «Actualizar».
 - Para publicar: reemplazar en la rama que publica GitHub Pages los archivos de este ZIP, manteniendo los nombres.
+
+## Actualización V11
+- Corrige la lectura del importe del bizcocho desde la etiqueta «Bizcocho» de Google Sheets.
+- Elimina las menciones a cobros no registrados del resumen público.
+- Mantiene la frase «El desayuno es una cuenta separada del bote ordinario».
+- Para que estos cambios aparezcan en GitHub Pages hay que publicar los archivos del ZIP en el repositorio.
