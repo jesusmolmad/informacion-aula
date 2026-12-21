@@ -155,3 +155,6 @@ footer{text-align:center;color:var(--muted);font-size:.74rem;line-height:1.5;pad
 .breakfast-payment-list li strong{font-size:.73rem;color:var(--muted)}
 .breakfast-payment-empty{font-size:.8rem;color:var(--muted)}
 @media(max-width:600px){.breakfast-payments__columns{grid-template-columns:1fr}}
+
+/* Dejar un pequeño margen al abrir secciones mediante un enlace directo. */
+#desayuno,#agenda,#bote,#compras,#justificantes{scroll-margin-top:12px}

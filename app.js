@@ -389,13 +389,37 @@
     const anyFailed=[summaryResult,movementsResult,purchasesResult,agendaResult,taskResult,breakfastResult,paymentsResult].some(r=>r.status==="rejected");
     setText("lastSync",`${anyFailed?"Actualización parcial":"Datos sincronizados"}: ${stampText()}.`);
     setSync(anyFailed?"error":"ok",anyFailed?"Algunos datos usan copia de respaldo":"Datos actualizados desde Google Sheets");
+    settleHash();
   }
+
+  // Enlaces directos (#desayuno, #agenda, etc.). La sección existe desde el
+  // principio, pero el contenido se carga después desde Google Sheets y puede
+  // cambiar la altura de los bloques anteriores. Reposicionar tras la carga.
+  function goToHash(behavior="instant"){
+    const id=decodeURIComponent(location.hash.slice(1));
+    if(!id)return;
+    const section=document.getElementById(id);
+    if(!section)return;
+    section.scrollIntoView({behavior:behavior==="smooth"?"smooth":"auto",block:"start"});
+  }
+  function settleHash(){
+    if(!location.hash)return;
+    requestAnimationFrame(()=>goToHash());
+    setTimeout(()=>goToHash(),250);
+    setTimeout(()=>goToHash(),850);
+  }
+  window.addEventListener("hashchange",()=>settleHash());
+  window.addEventListener("pageshow",()=>settleHash());
+  window.addEventListener("load",()=>settleHash(),{once:true});
 
   document.addEventListener("click",e=>{
     const scrollBtn=e.target.closest("[data-scroll]");
     if(scrollBtn){
       const target=document.getElementById(scrollBtn.dataset.scroll);
-      target?.scrollIntoView({behavior:"smooth",block:"start"});
+      if(target){
+        history.replaceState(null,"",`#${encodeURIComponent(scrollBtn.dataset.scroll)}`);
+        target.scrollIntoView({behavior:"smooth",block:"start"});
+      }
       return;
     }
     const openBtn=e.target.closest("[data-open-url]");
@@ -412,5 +436,6 @@
   },60*1000);
 
   renderBaseFallback();
+  settleHash();
   load();
 })();

@@ -1,3 +1,11 @@
+# V14 · Enlace directo al Desayuno de Navidad
+
+Corrección de navegación: al abrir la URL con `#desayuno`, la página se desplaza automáticamente al apartado del desayuno, también tras cargar los datos de Google Sheets y al volver desde WhatsApp. Los botones internos ahora actualizan la URL para poder copiarla.
+
+Enlace: https://jesusmolmad.github.io/bote-clase/#desayuno
+
+Sustituye los archivos del repositorio por el contenido del ZIP. Se conservan todos los elementos de la V13.
+
 # V13 · Información del aula
 
 Esta versión sustituye la V12 y consolida los cambios de una sola vez. Subir los nueve archivos del ZIP a la raíz del repositorio que publica GitHub Pages.
